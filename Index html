@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoyalXPro Gaming Hub</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND ANIMATION */
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,#0b1220,#111827,#1f2937,#0b1220);
+background-size:300% 300%;
+animation:move 10s infinite;
+z-index:-1;
+}
+
+@keyframes move{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:80px 20px;
+background:rgba(17,24,39,0.7);
+backdrop-filter:blur(10px);
+border-bottom:1px solid #2b3444;
+}
+
+.hero h1{
+font-size:44px;
+margin:0;
+}
+
+.hero p{
+color:#cbd5e1;
+margin-top:10px;
+font-size:16px;
+}
+
+/* CARD */
+.container{
+display:flex;
+justify-content:center;
+padding:40px 20px;
+}
+
+.card{
+background:rgba(31,41,55,0.85);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:15px;
+max-width:520px;
+width:100%;
+border:1px solid #374151;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* BUTTONS */
+.btn{
+display:block;
+width:100%;
+margin-top:15px;
+padding:14px 0;
+border-radius:30px;
+font-weight:bold;
+cursor:pointer;
+border:none;
+font-size:15px;
+transition:0.3s;
+text-decoration:none;
+color:white;
+box-sizing:border-box;
+}
+
+.copy{
+background:#2563eb;
+animation:pulse 1.6s infinite;
+}
+
+.google{
+background:#16a34a;
+}
+
+.btn:hover{
+transform:scale(1.03);
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 5px #2563eb;}
+50%{box-shadow:0 0 20px #2563eb;}
+100%{box-shadow:0 0 5px #2563eb;}
+}
+
+/* INFO BOX */
+.info{
+margin-top:20px;
+background:#111827;
+padding:15px;
+border-radius:10px;
+border:1px solid #2b3444;
+color:#cbd5e1;
+font-size:14px;
+line-height:1.6;
+}
+
+/* TOAST */
+#toast{
+position:fixed;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+background:#ffffff;
+color:#111827;
+padding:12px 20px;
+border-radius:25px;
+font-weight:bold;
+opacity:0;
+visibility:hidden;
+transition:0.3s;
+font-size:14px;
+box-shadow:0 5px 15px rgba(0,0,0,0.25);
+}
+
+#toast.show{
+opacity:1;
+visibility:visible;
+bottom:50px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- HERO -->
+<div class="hero">
+<h1>ROYAL X PRO</h1>
+<p>Professional Esports & Gaming Platform</p>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<div class="card">
+
+<h2>🎮 Access Your Game</h2>
+
+<!-- COPY BUTTON -->
+<button class="btn copy" onclick="copyLink()">
+Official Website Link Copied
+</button>
+
+<!-- GOOGLE BUTTON -->
+<a class="btn google" href="https://www.google.com" target="_blank">
+Search on Google
+</a>
+
+<!-- INFO -->
+<div class="info">
+✔ Click copy button to copy link<br>
+✔ Paste in Google search bar<br>
+✔ Download your game safely<br>
+✔ Enjoy amazing benefits & updates
+</div>
+
+</div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast">Link Copied!</div>
+
+<script>
+function copyLink(){
+navigator.clipboard.writeText("https://royalxpro.com");
+
+let t=document.getElementById("toast");
+t.classList.add("show");
+
+setTimeout(()=>{
+t.classList.remove("show");
+},2000);
+}
+</script>
+
+</body>
+</html>
